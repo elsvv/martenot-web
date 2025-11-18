@@ -1,0 +1,402 @@
+:root {
+    --wood-dark: #3e2723;
+    --wood-light: #5d4037;
+    --metal-gold: #d4af37;
+    --metal-brass: #b5a642;
+    --bakelite-black: #1a1a1a;
+    --ivory: #fffff0;
+    --felt-red: #8a0000;
+    --shadow-depth: 0 4px 6px rgba(0,0,0,0.5);
+    --font-main: 'Josefin Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none; /* Prevent selection for better interaction */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: var(--metal-gold);
+    font-family: var(--font-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 95vh;
+    display: flex;
+    flex-direction: column;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--wood-dark),
+        var(--wood-dark) 10px,
+        var(--wood-light) 10px,
+        var(--wood-light) 20px
+    );
+    border: 20px solid var(--wood-dark);
+    border-radius: 10px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 2px solid var(--metal-gold);
+}
+
+.header h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--metal-gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.subtitle {
+    margin: 5px 0 0;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Main Cabinet */
+.instrument-cabinet {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Top Panel: Speaker */
+.top-panel {
+    height: 150px;
+    background: #222;
+    border: 5px solid var(--metal-brass);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(#333 15%, transparent 16%), radial-gradient(#333 15%, transparent 16%);
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.speaker-grille {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.brand-plate {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--metal-gold);
+    color: var(--wood-dark);
+    padding: 2px 10px;
+    font-family: var(--font-display);
+    font-weight: bold;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+#oscilloscope {
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+}
+
+/* Performance Deck */
+.performance-deck {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+}
+
+/* Control Drawer (Tiroir) */
+.control-drawer {
+    width: 250px;
+    background: var(--wood-dark);
+    border: 4px solid var(--metal-brass);
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+}
+
+.drawer-label {
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1px solid var(--metal-brass);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--metal-brass);
+}
+
+/* Timbre Switches */
+.switch-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.timbre-switch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--metal-brass);
+    background: var(--bakelite-black);
+    color: var(--metal-gold);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.5);
+}
+
+.timbre-switch.active {
+    background: var(--metal-gold);
+    color: var(--wood-dark);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    transform: translateY(2px);
+}
+
+/* Intensity Key */
+.intensity-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.intensity-key {
+    width: 60px;
+    height: 100px;
+    background: #2a2a2a;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    border: 2px solid #444;
+    overflow: hidden;
+}
+
+.key-cap {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #666, #111);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.1s ease-out;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+.intensity-key:active .key-cap, .intensity-key.pressed .key-cap {
+    transform: translateX(-50%) translateY(-40px);
+}
+
+.instruction {
+    font-size: 0.6rem;
+    opacity: 0.5;
+    text-align: center;
+}
+
+/* Keyboard Section */
+.keyboard-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+}
+
+/* Ribbon (Ruban) */
+.ribbon-container {
+    height: 60px;
+    background: #1a1a1a;
+    border: 2px solid var(--metal-brass);
+    border-radius: 30px;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.ribbon-track {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: #555;
+    transform: translateY(-50%);
+}
+
+.ribbon-wire {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    opacity: 0.5;
+}
+
+.ribbon-ring {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--metal-gold);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 0; /* Controlled by JS */
+    transform: translate(-50%, -50%);
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 10px var(--metal-gold);
+    pointer-events: none;
+}
+
+.ribbon-guide {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.guide-marker {
+    width: 1px;
+    height: 100%;
+    background: #444;
+}
+
+.guide-marker.octave {
+    background: var(--metal-gold);
+    height: 15px;
+    transform: translateY(-5px);
+}
+
+/* Keyboard */
+.keyboard {
+    flex: 1;
+    background: #000;
+    border-radius: 5px;
+    display: flex;
+    padding: 5px;
+    gap: 2px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.key {
+    flex: 1;
+    background: var(--ivory);
+    border-radius: 0 0 3px 3px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.1s;
+    z-index: 1;
+}
+
+.key.black {
+    background: #111;
+    height: 60%;
+    margin: 0 -10px; /* Overlap */
+    z-index: 2;
+    width: 60%; /* Relative to white key flex */
+    flex: 0.6;
+    border: 1px solid #333;
+    border-top: none;
+}
+
+.key:active, .key.active {
+    transform: translateY(2px);
+    background: #ddd;
+}
+
+.key.black:active, .key.black.active {
+    background: #000;
+    transform: translateY(2px);
+    box-shadow: inset 0 0 5px #333;
+}
+
+/* Footer */
+.footer {
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.status-panel {
+    background: #000;
+    padding: 5px 20px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    display: inline-block;
+    font-family: monospace;
+    color: var(--metal-gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .performance-deck {
+        flex-direction: column;
+    }
+    
+    .control-drawer {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        height: auto;
+    }
+    
+    .intensity-key {
+        height: 60px;
+        width: 100px;
+    }
+    
+    .key-cap {
+        bottom: auto;
+        left: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .intensity-key:active .key-cap, .intensity-key.pressed .key-cap {
+        transform: translateY(-50%) translateX(40px);
+    }
+}
